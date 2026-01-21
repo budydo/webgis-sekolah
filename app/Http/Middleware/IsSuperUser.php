@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
 class IsSuperUser
@@ -15,7 +16,9 @@ class IsSuperUser
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (!auth()->check() || !auth()->user()->isSuperUser()) {
+        /** @var \Illuminate\Auth\AuthManager $auth */
+        $auth = Auth::getFacadeRoot();
+        if (!$auth->check() || !$auth->user()?->isSuperUser()) {
             return redirect()->route('dashboard')
                 ->with('error', 'Anda tidak memiliki akses untuk mendaftarkan pengguna. Hanya super user yang dapat melakukan ini.');
         }

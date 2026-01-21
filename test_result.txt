@@ -1,0 +1,10 @@
+Response status: 302
+Response location: http://localhost:8000/schools
+User authenticated: YES
+
+   PASS  Tests\Feature\SchoolEditFormTest
+  Γ£ô edit and update with valid data                                                                                    2.49s  
+
+  Tests:    1 passed (5 assertions)
+  Duration: 2.73s
+

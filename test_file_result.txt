@@ -1,0 +1,25 @@
+
+   FAIL  Tests\Feature\SchoolEditWithFileTest
+  Γ¿» edit with file upload
+  ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ  
+   FAILED  Tests\Feature\SchoolEditWithFileTest > edit with file upload                                      QueryException   
+  SQLSTATE[HY000]: General error: 1 cannot VACUUM from within a transaction (Connection: sqlite, Database: :memory:, SQL: vacuum "main")
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+    580Γûò             $this->bindValues($statement, $this->prepareBindings($bindings));
+    581Γûò 
+    582Γûò             $this->recordsHaveBeenModified();
+    583Γûò 
+  Γ₧£ 584Γûò             return $statement->execute();
+    585Γûò         });
+    586Γûò     }
+    587Γûò 
+    588Γûò     /**
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:827
+
+
+  Tests:    1 failed (0 assertions)
+  Duration: 1.05s
+

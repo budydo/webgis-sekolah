@@ -7,6 +7,7 @@ use App\Models\School;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Storage;
 
 class SchoolController extends Controller
 {
@@ -108,8 +109,8 @@ class SchoolController extends Controller
         // Handle file upload
         if ($request->hasFile('foto')) {
             // Delete old file if exists
-            if ($school->foto && \Storage::disk('public')->exists($school->foto)) {
-                \Storage::disk('public')->delete($school->foto);
+            if ($school->foto && Storage::disk('public')->exists($school->foto)) {
+                Storage::disk('public')->delete($school->foto);
             }
             
             $file = $request->file('foto');

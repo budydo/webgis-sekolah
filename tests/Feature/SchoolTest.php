@@ -24,6 +24,9 @@ class SchoolTest extends TestCase
      */
     public function test_create_school_page_loads(): void
     {
+        $user = \App\Models\User::factory()->create();
+        $this->actingAs($user);
+
         $response = $this->get('/schools/create');
         
         $response->assertStatus(200);
@@ -35,6 +38,10 @@ class SchoolTest extends TestCase
      */
     public function test_store_school_with_valid_data(): void
     {
+        // Create and authenticate a user first
+        $user = \App\Models\User::factory()->create(['is_super_user' => true]);
+        $this->actingAs($user);
+
         $data = [
             'nama_sekolah' => 'SMA Test New',
             'alamat' => 'Jalan Test No. 1, Makassar',
@@ -43,6 +50,10 @@ class SchoolTest extends TestCase
             'tahun_pembangunan' => 2024,
             'jumlah_siswa' => 500,
             'kepala_sekolah' => 'Drs. Test, M.Pd',
+            'jenis_sekolah' => 'SMA',
+            'status' => 'Negeri',
+            'guru_bersertifikat' => 25,
+            'fasilitas_lengkap' => true,
         ];
 
         $response = $this->post('/schools', $data);

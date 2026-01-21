@@ -39,7 +39,7 @@
                 <div class="mb-6">
                     <label for="nama_sekolah" class="block text-sm font-semibold text-gray-700 mb-2">Nama Sekolah *</label>
                     <input type="text" id="nama_sekolah" name="nama_sekolah" value="{{ old('nama_sekolah') }}" 
-                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 @error('nama_sekolah') border-red-500 @enderror"
+                           class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 {{ $errors->has('nama_sekolah') ? 'border-red-500 bg-red-50' : 'border-gray-300' }}"
                            placeholder="Contoh: SMA Negeri 1 Makassar" required>
                     @error('nama_sekolah')
                         <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
@@ -49,7 +49,7 @@
                 <div class="mb-6">
                     <label for="alamat" class="block text-sm font-semibold text-gray-700 mb-2">Alamat *</label>
                     <textarea id="alamat" name="alamat" rows="3" 
-                              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 @error('alamat') border-red-500 @enderror"
+                              class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 {{ $errors->has('alamat') ? 'border-red-500 bg-red-50' : 'border-gray-300' }}"
                               placeholder="Masukkan alamat lengkap sekolah" required>{{ old('alamat') }}</textarea>
                     @error('alamat')
                         <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
@@ -60,7 +60,7 @@
                     <div>
                         <label for="latitude" class="block text-sm font-semibold text-gray-700 mb-2">Latitude *</label>
                         <input type="number" id="latitude" name="latitude" value="{{ old('latitude') }}" step="0.00000001"
-                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 @error('latitude') border-red-500 @enderror"
+                               class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 {{ $errors->has('latitude') ? 'border-red-500 bg-red-50' : 'border-gray-300' }}"
                                placeholder="-5.16" required>
                         <p class="text-xs text-gray-500 mt-1">Klik peta untuk isi otomatis</p>
                         @error('latitude')
@@ -70,7 +70,7 @@
                     <div>
                         <label for="longitude" class="block text-sm font-semibold text-gray-700 mb-2">Longitude *</label>
                         <input type="number" id="longitude" name="longitude" value="{{ old('longitude') }}" step="0.00000001"
-                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 @error('longitude') border-red-500 @enderror"
+                               class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 {{ $errors->has('longitude') ? 'border-red-500 bg-red-50' : 'border-gray-300' }}"
                                placeholder="119.40" required>
                         <p class="text-xs text-gray-500 mt-1">Klik peta untuk isi otomatis</p>
                         @error('longitude')
@@ -83,7 +83,7 @@
                     <div>
                         <label for="tahun_pembangunan" class="block text-sm font-semibold text-gray-700 mb-2">Tahun Pembangunan *</label>
                         <input type="number" id="tahun_pembangunan" name="tahun_pembangunan" value="{{ old('tahun_pembangunan') }}"
-                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 @error('tahun_pembangunan') border-red-500 @enderror"
+                               class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 {{ $errors->has('tahun_pembangunan') ? 'border-red-500 bg-red-50' : 'border-gray-300' }}"
                                placeholder="2000" required>
                         @error('tahun_pembangunan')
                             <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
@@ -92,7 +92,7 @@
                     <div>
                         <label for="jumlah_siswa" class="block text-sm font-semibold text-gray-700 mb-2">Jumlah Siswa *</label>
                         <input type="number" id="jumlah_siswa" name="jumlah_siswa" value="{{ old('jumlah_siswa') }}"
-                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 @error('jumlah_siswa') border-red-500 @enderror"
+                               class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 {{ $errors->has('jumlah_siswa') ? 'border-red-500 bg-red-50' : 'border-gray-300' }}"
                                placeholder="500" required>
                         @error('jumlah_siswa')
                             <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
@@ -100,14 +100,64 @@
                     </div>
                 </div>
 
+                <div class="grid grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label for="jenis_sekolah" class="block text-sm font-semibold text-gray-700 mb-2">Jenis Sekolah *</label>
+                        <select id="jenis_sekolah" name="jenis_sekolah" 
+                                class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 {{ $errors->has('jenis_sekolah') ? 'border-red-500 bg-red-50' : 'border-gray-300' }}"
+                                required>
+                            <option value="">-- Pilih Jenis Sekolah --</option>
+                            <option value="SMA" {{ old('jenis_sekolah') == 'SMA' ? 'selected' : '' }}>SMA</option>
+                            <option value="SMK" {{ old('jenis_sekolah') == 'SMK' ? 'selected' : '' }}>SMK</option>
+                            <option value="MAN" {{ old('jenis_sekolah') == 'MAN' ? 'selected' : '' }}>MAN</option>
+                        </select>
+                        @error('jenis_sekolah')
+                            <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
+                        @enderror
+                    </div>
+                    <div>
+                        <label for="status" class="block text-sm font-semibold text-gray-700 mb-2">Status *</label>
+                        <select id="status" name="status" 
+                                class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 {{ $errors->has('status') ? 'border-red-500 bg-red-50' : 'border-gray-300' }}"
+                                required>
+                            <option value="">-- Pilih Status --</option>
+                            <option value="Negeri" {{ old('status') == 'Negeri' ? 'selected' : '' }}>Negeri</option>
+                            <option value="Swasta" {{ old('status') == 'Swasta' ? 'selected' : '' }}>Swasta</option>
+                        </select>
+                        @error('status')
+                            <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
+                        @enderror
+                    </div>
+                </div>
+
                 <div class="mb-6">
                     <label for="kepala_sekolah" class="block text-sm font-semibold text-gray-700 mb-2">Nama Kepala Sekolah *</label>
-                    <input type="text" id="kepala_sekolah" name="kepala_sekolah" value="{{ old('kepala_sekolah') }}"
-                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 @error('kepala_sekolah') border-red-500 @enderror"
-                           placeholder="Contoh: Drs. Ahmad Yani, M.Pd" required>
+                    <input type="text" id="kepala_sekolah" name="kepala_sekolah" value="{{ old('kepala_sekolah') }}" 
+                           class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 {{ $errors->has('kepala_sekolah') ? 'border-red-500 bg-red-50' : 'border-gray-300' }}"
+                           placeholder="Contoh: Drs. Ahmad Saputra, M.Pd" required>
                     @error('kepala_sekolah')
                         <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
                     @enderror
+                </div>
+
+                <div class="grid grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label for="guru_bersertifikat" class="block text-sm font-semibold text-gray-700 mb-2">Jumlah Guru Bersertifikat *</label>
+                        <input type="number" id="guru_bersertifikat" name="guru_bersertifikat" value="{{ old('guru_bersertifikat') }}"
+                               class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 {{ $errors->has('guru_bersertifikat') ? 'border-red-500 bg-red-50' : 'border-gray-300' }}"
+                               placeholder="0" min="0" required>
+                        @error('guru_bersertifikat')
+                            <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
+                        @enderror
+                    </div>
+                    <div class="flex items-end">
+                        <label for="fasilitas_lengkap" class="flex items-center space-x-3 cursor-pointer">
+                            <input type="checkbox" id="fasilitas_lengkap" name="fasilitas_lengkap" value="1" 
+                                   class="w-5 h-5 border-gray-300 rounded focus:ring-2 focus:ring-blue-500" 
+                                   {{ old('fasilitas_lengkap') ? 'checked' : '' }}>
+                            <span class="text-sm font-semibold text-gray-700">Fasilitas Lengkap</span>
+                        </label>
+                    </div>
                 </div>
 
                 <div class="mb-6">
@@ -156,7 +206,7 @@
 </div>
 
 <!-- Confirmation Modal -->
-<div id="confirmModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center">
+<div id="confirmModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 items-center justify-center">
     <div class="bg-white rounded-lg shadow-xl max-w-md w-full mx-4">
         <div class="bg-blue-600 text-white px-6 py-4 rounded-t-lg">
             <h3 class="text-lg font-semibold flex items-center">
@@ -251,42 +301,41 @@
         const tahun = document.getElementById('tahun_pembangunan').value;
         const siswa = document.getElementById('jumlah_siswa').value;
         const kepala = document.getElementById('kepala_sekolah').value;
+        const jenis = document.getElementById('jenis_sekolah').value;
+        const status = document.getElementById('status').value;
+        const guru = document.getElementById('guru_bersertifikat').value;
 
-        if (!nama || !alamat || !lat || !lng || !tahun || !siswa || !kepala) {
+        if (!nama || !alamat || !lat || !lng || !tahun || !siswa || !kepala || !jenis || !status || guru === '') {
             alert('Mohon isi semua field yang wajib (*)');
             return;
         }
 
         // Buat summary
         const fotoFile = document.getElementById('foto').files[0];
-        const summary = `
-            <div class="space-y-2">
-                <p><strong>Nama Sekolah:</strong> ${nama}</p>
-                <p><strong>Alamat:</strong> ${alamat}</p>
-                <p><strong>Koordinat:</strong> ${lat}, ${lng}</p>
-                <p><strong>Tahun:</strong> ${tahun}</p>
-                <p><strong>Jumlah Siswa:</strong> ${siswa}</p>
-                <p><strong>Kepala Sekolah:</strong> ${kepala}</p>
-                ${fotoFile ? `<p><strong>Foto:</strong> ${fotoFile.name}</p>` : '<p><strong>Foto:</strong> Tidak ada</p>'}
-            </div>
-        `;
+        const fasilitas = document.getElementById('fasilitas_lengkap').checked ? 'Ya' : 'Tidak';
+        const summary = `Nama: ${nama}
+Alamat: ${alamat}
+Jenis: ${jenis}
+Status: ${status}
+Koordinat: ${lat}, ${lng}
+Tahun: ${tahun}
+Jumlah Siswa: ${siswa}
+Kepala: ${kepala}
+Guru: ${guru}
+Fasilitas: ${fasilitas}
+${fotoFile ? `Foto: ${fotoFile.name}` : 'Foto: Tidak ada'}`;
 
-        document.getElementById('confirmContent').innerHTML = summary;
-        document.getElementById('confirmModal').classList.remove('hidden');
-    });
+        // Tampilkan confirmation modal
+        if (confirm('Konfirmasi Penambahan Data:\n\n' + summary + '\n\nLanjutkan penyimpanan?')) {
+            // Disable tombol dan tampilkan loading
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Menyimpan...';
 
-    document.getElementById('cancelBtn').addEventListener('click', function() {
-        document.getElementById('confirmModal').classList.add('hidden');
-    });
-
-    document.getElementById('confirmBtn').addEventListener('click', function() {
-        document.getElementById('schoolForm').submit();
-    });
-
-    // Close modal jika klik area luar
-    document.getElementById('confirmModal').addEventListener('click', function(e) {
-        if (e.target === this) {
-            this.classList.add('hidden');
+            // Submit form
+            setTimeout(() => {
+                document.getElementById('schoolForm').submit();
+            }, 500);
         }
     });
 </script>

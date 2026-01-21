@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign In - WebGIS Sekolah</title>
     <?php echo app('Illuminate\Foundation\Vite')(['resources/css/app.css']); ?>
+    <script src="https://cdn.tailwindcss.com"></script>
     <style>
         body {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -13,9 +14,28 @@
             border-color: #667eea;
             box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
         }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        .animate-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
     </style>
 </head>
 <body class="min-h-screen flex items-center justify-center p-4">
+    <!-- Notifikasi Alert -->
+    <?php echo $__env->make('components.alert-success', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+    <?php echo $__env->make('components.alert-error', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+    <?php echo $__env->make('components.alert-info', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+    <?php echo $__env->make('components.alert-validation', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+
     <div class="w-full max-w-md">
         <!-- Back to dashboard -->
         <div class="mb-8">
@@ -33,31 +53,6 @@
             <h1 class="text-3xl font-bold text-gray-900 mb-2">Sign In</h1>
             <p class="text-gray-600 text-sm mb-6">Masukkan email dan password untuk masuk!</p>
 
-            <!-- Error Messages -->
-            <?php if($errors->any()): ?>
-                <div class="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
-                    <p class="text-red-800 font-semibold text-sm mb-2">Terjadi kesalahan:</p>
-                    <ul class="list-disc list-inside text-red-700 text-sm">
-                        <?php $__currentLoopData = $errors->all(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $error): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                            <li><?php echo e($error); ?></li>
-                        <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-                    </ul>
-                </div>
-            <?php endif; ?>
-
-            <!-- Session Messages -->
-            <?php if(session('error')): ?>
-                <div class="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
-                    <p class="text-red-700 text-sm"><?php echo e(session('error')); ?></p>
-                </div>
-            <?php endif; ?>
-
-            <?php if(session('success')): ?>
-                <div class="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg">
-                    <p class="text-green-700 text-sm"><?php echo e(session('success')); ?></p>
-                </div>
-            <?php endif; ?>
-
             <!-- Form -->
             <form method="POST" action="<?php echo e(route('login')); ?>">
                 <?php echo csrf_field(); ?>
@@ -73,9 +68,19 @@
                         name="email"
                         value="<?php echo e(old('email')); ?>"
                         placeholder="info@gmail.com"
-                        class="input-focus w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none transition"
+                        class="input-focus w-full px-4 py-3 border rounded-lg focus:outline-none transition <?php echo e($errors->has('email') ? 'border-red-500 bg-red-50' : 'border-gray-300'); ?>"
                         required
                     >
+                    <?php $__errorArgs = ['email'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?>
+                        <p class="text-red-500 text-sm mt-1"><?php echo e($message); ?></p>
+                    <?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>
                 </div>
 
                 <!-- Password Field -->
@@ -89,7 +94,7 @@
                             id="password"
                             name="password"
                             placeholder="Masukkan password Anda"
-                            class="input-focus w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none transition"
+                            class="input-focus w-full px-4 py-3 border rounded-lg focus:outline-none transition <?php echo e($errors->has('password') ? 'border-red-500 bg-red-50' : 'border-gray-300'); ?>"
                             required
                         >
                         <button
@@ -103,6 +108,16 @@
                             </svg>
                         </button>
                     </div>
+                    <?php $__errorArgs = ['password'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?>
+                        <p class="text-red-500 text-sm mt-1"><?php echo e($message); ?></p>
+                    <?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>
                 </div>
 
                 <!-- Remember Me & Forgot Password -->

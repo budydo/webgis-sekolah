@@ -1,0 +1,7 @@
+
+   PASS  Tests\Feature\SchoolEditFixTest
+  Γ£ô edit form submits to correct endpoint                                                                              0.89s  
+
+  Tests:    1 passed (5 assertions)
+  Duration: 1.16s
+

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign In - WebGIS Sekolah</title>
     @vite(['resources/css/app.css'])
+    <script src="https://cdn.tailwindcss.com"></script>
     <style>
         body {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -13,9 +14,28 @@
             border-color: #667eea;
             box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
         }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        .animate-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
     </style>
 </head>
 <body class="min-h-screen flex items-center justify-center p-4">
+    <!-- Notifikasi Alert -->
+    @include('components.alert-success')
+    @include('components.alert-error')
+    @include('components.alert-info')
+    @include('components.alert-validation')
+
     <div class="w-full max-w-md">
         <!-- Back to dashboard -->
         <div class="mb-8">
@@ -33,31 +53,6 @@
             <h1 class="text-3xl font-bold text-gray-900 mb-2">Sign In</h1>
             <p class="text-gray-600 text-sm mb-6">Masukkan email dan password untuk masuk!</p>
 
-            <!-- Error Messages -->
-            @if ($errors->any())
-                <div class="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
-                    <p class="text-red-800 font-semibold text-sm mb-2">Terjadi kesalahan:</p>
-                    <ul class="list-disc list-inside text-red-700 text-sm">
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
-
-            <!-- Session Messages -->
-            @if (session('error'))
-                <div class="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
-                    <p class="text-red-700 text-sm">{{ session('error') }}</p>
-                </div>
-            @endif
-
-            @if (session('success'))
-                <div class="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg">
-                    <p class="text-green-700 text-sm">{{ session('success') }}</p>
-                </div>
-            @endif
-
             <!-- Form -->
             <form method="POST" action="{{ route('login') }}">
                 @csrf
@@ -73,9 +68,12 @@
                         name="email"
                         value="{{ old('email') }}"
                         placeholder="info@gmail.com"
-                        class="input-focus w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none transition"
+                        class="input-focus w-full px-4 py-3 border rounded-lg focus:outline-none transition {{ $errors->has('email') ? 'border-red-500 bg-red-50' : 'border-gray-300' }}"
                         required
                     >
+                    @error('email')
+                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                    @enderror
                 </div>
 
                 <!-- Password Field -->
@@ -89,7 +87,7 @@
                             id="password"
                             name="password"
                             placeholder="Masukkan password Anda"
-                            class="input-focus w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none transition"
+                            class="input-focus w-full px-4 py-3 border rounded-lg focus:outline-none transition {{ $errors->has('password') ? 'border-red-500 bg-red-50' : 'border-gray-300' }}"
                             required
                         >
                         <button
@@ -103,6 +101,9 @@
                             </svg>
                         </button>
                     </div>
+                    @error('password')
+                        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                    @enderror
                 </div>
 
                 <!-- Remember Me & Forgot Password -->

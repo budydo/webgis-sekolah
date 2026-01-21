@@ -2,7 +2,7 @@
 
 @section('content')
 <!-- Hero Section -->
-<section class="relative min-h-screen bg-gradient-to-br from-blue-600 via-blue-500 to-indigo-600 flex items-center justify-center overflow-hidden">
+<section class="relative min-h-screen bg-linear-to-br from-blue-600 via-blue-500 to-indigo-600 flex items-center justify-center overflow-hidden">
     <!-- Animated Background -->
     <div class="absolute inset-0 overflow-hidden">
         <div class="absolute w-80 h-80 bg-blue-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob top-0 left-10"></div>
@@ -177,7 +177,7 @@
 </section>
 
 <!-- CTA Section -->
-<section class="py-20 bg-gradient-to-r from-blue-600 to-indigo-600">
+<section class="py-20 bg-linear-to-r from-blue-600 to-indigo-600">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
         <h2 class="text-4xl font-bold mb-4">Siap Memulai?</h2>
         <p class="text-xl text-blue-100 mb-8">Akses dashboard dan kelola data sekolah dengan mudah</p>

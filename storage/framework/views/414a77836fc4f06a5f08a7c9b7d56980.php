@@ -7,6 +7,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <style>
         * {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -36,7 +37,7 @@
 <body class="bg-gray-50">
     <div class="flex h-screen bg-gray-50">
         <!-- Sidebar -->
-        <div id="sidebar" class="sidebar w-64 bg-white border-r border-gray-200 shadow-sm flex flex-col hidden md:flex">
+        <div id="sidebar" class="sidebar w-64 bg-white border-r border-gray-200 shadow-sm flex-col hidden md:flex">
             <!-- Logo/Brand -->
             <div class="p-6 border-gray-200 flex items-center space-x-3 min-h-20 justify-center">
                 <i class="fas fa-map text-2xl text-blue-600"></i>
@@ -49,34 +50,34 @@
             <!-- Navigation Menu -->
             <nav class="flex-1 overflow-y-auto p-4 space-y-2">
                 <a href="<?php echo e(route('dashboard')); ?>" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition text-gray-700 hover:text-blue-600 <?php echo e(request()->route()->getName() === 'dashboard' ? 'bg-blue-50 text-blue-600 font-semibold border-l-4 border-blue-600' : ''); ?>" title="Dashboard">
-                    <i class="fas fa-chart-line text-lg flex-shrink-0"></i>
+                    <i class="fas fa-chart-line text-lg shrink-0"></i>
                     <span class="sidebar-text">Dashboard</span>
                 </a>
                 
                 <a href="<?php echo e(route('schools.index')); ?>" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition text-gray-700 hover:text-blue-600 <?php echo e(request()->route()->getName() === 'schools.index' ? 'bg-blue-50 text-blue-600 font-semibold border-l-4 border-blue-600' : ''); ?>" title="Data Sekolah">
-                    <i class="fas fa-list text-lg flex-shrink-0"></i>
+                    <i class="fas fa-list text-lg shrink-0"></i>
                     <span class="sidebar-text">Data Sekolah</span>
                 </a>
 
                 <a href="<?php echo e(route('schools.create')); ?>" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition text-gray-700 hover:text-blue-600 <?php echo e(request()->route()->getName() === 'schools.create' ? 'bg-blue-50 text-blue-600 font-semibold border-l-4 border-blue-600' : ''); ?>" title="Tambah Sekolah">
-                    <i class="fas fa-plus-circle text-lg flex-shrink-0"></i>
+                    <i class="fas fa-plus-circle text-lg shrink-0"></i>
                     <span class="sidebar-text">Tambah Sekolah</span>
                 </a>
 
                 <a href="<?php echo e(url('/map')); ?>" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition text-gray-700 hover:text-blue-600 <?php echo e(request()->is('map') ? 'bg-blue-50 text-blue-600 font-semibold border-l-4 border-blue-600' : ''); ?>" title="Peta Sekolah">
-                    <i class="fas fa-map text-lg flex-shrink-0"></i>
+                    <i class="fas fa-map text-lg shrink-0"></i>
                     <span class="sidebar-text">Peta Sekolah</span>
                 </a>
 
                 <div class="px-4 py-3 text-xs text-gray-500 font-semibold mt-6 mb-2 sidebar-text">INFORMASI</div>
 
                 <a href="<?php echo e(route('dashboard')); ?>" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition text-gray-700 hover:text-blue-600" title="Beranda">
-                    <i class="fas fa-home text-lg flex-shrink-0"></i>
+                    <i class="fas fa-home text-lg shrink-0"></i>
                     <span class="sidebar-text">Beranda</span>
                 </a>
 
                 <a href="#" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition text-gray-700 hover:text-blue-600" title="Laporan">
-                    <i class="fas fa-file-pdf text-lg flex-shrink-0"></i>
+                    <i class="fas fa-file-pdf text-lg shrink-0"></i>
                     <span class="sidebar-text">Laporan</span>
                 </a>
             </nav>
@@ -134,7 +135,7 @@
                                 <p class="text-sm font-medium text-gray-900"><?php echo e(auth()->user()->name ?? 'Administrator'); ?></p>
                                 <p class="text-xs text-gray-500">Admin</p>
                             </div>
-                            <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center text-white font-semibold text-sm cursor-pointer hover:shadow-lg transition" onclick="document.getElementById('user-dropdown').classList.toggle('hidden')">
+                            <div class="w-10 h-10 bg-linear-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center text-white font-semibold text-sm cursor-pointer hover:shadow-lg transition" onclick="document.getElementById('user-dropdown').classList.toggle('hidden')">
                                 <?php echo e(strtoupper(substr(auth()->user()->name ?? 'A', 0, 1))); ?>
 
                             </div>
@@ -152,7 +153,7 @@
             </div>
 
             <!-- Logout Modal -->
-            <div id="logout-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+            <div id="logout-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 items-center justify-center z-50">
                 <div class="bg-white rounded-lg shadow-xl p-6 max-w-sm">
                     <h3 class="text-lg font-bold text-gray-900 mb-2">Konfirmasi Logout</h3>
                     <p class="text-gray-600 mb-6">Apakah Anda yakin ingin keluar dari aplikasi ini?</p>
@@ -172,24 +173,11 @@
 
             <!-- Page Content -->
             <div class="flex-1 overflow-auto">
-                <?php if(session('success')): ?>
-                    <div class="m-6 p-4 bg-green-50 border border-green-200 text-green-800 rounded-lg flex items-center space-x-3">
-                        <i class="fas fa-check-circle text-green-600"></i>
-                        <span><?php echo e(session('success')); ?></span>
-                    </div>
-                <?php endif; ?>                <?php if($errors->any()): ?>
-                    <div class="m-6 p-4 bg-red-50 border border-red-200 text-red-800 rounded-lg">
-                        <p class="font-semibold mb-2 flex items-center space-x-2">
-                            <i class="fas fa-exclamation-circle"></i>
-                            <span>Terjadi Kesalahan:</span>
-                        </p>
-                        <ul class="list-disc list-inside space-y-1">
-                            <?php $__currentLoopData = $errors->all(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $error): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                                <li><?php echo e($error); ?></li>
-                            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-                        </ul>
-                    </div>
-                <?php endif; ?>
+                <!-- Notifikasi -->
+                <?php echo $__env->make('components.alert-success', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+                <?php echo $__env->make('components.alert-error', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+                <?php echo $__env->make('components.alert-info', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+                <?php echo $__env->make('components.alert-validation', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
 
                 <div class="p-6">
                     <?php echo $__env->yieldContent('content'); ?>

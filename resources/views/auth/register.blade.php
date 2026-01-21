@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registrasi Pengguna - WebGIS Sekolah</title>
     @vite(['resources/css/app.css'])
+    <script src="https://cdn.tailwindcss.com"></script>
     <style>
         body {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -16,6 +17,12 @@
     </style>
 </head>
 <body class="min-h-screen flex items-center justify-center p-4">
+    <!-- Notifikasi Alert -->
+    @include('components.alert-success')
+    @include('components.alert-error')
+    @include('components.alert-info')
+    @include('components.alert-validation')
+
     <div class="w-full max-w-md">
         <!-- Back to dashboard -->
         <div class="mb-8">
@@ -32,31 +39,6 @@
             <!-- Header -->
             <h1 class="text-3xl font-bold text-gray-900 mb-2">Registrasi Pengguna Baru</h1>
             <p class="text-gray-600 text-sm mb-6">Hanya super user yang dapat mendaftarkan pengguna baru.</p>
-
-            <!-- Error Messages -->
-            @if ($errors->any())
-                <div class="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
-                    <p class="text-red-800 font-semibold text-sm mb-2">Terjadi kesalahan:</p>
-                    <ul class="list-disc list-inside text-red-700 text-sm">
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
-
-            <!-- Session Messages -->
-            @if (session('error'))
-                <div class="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
-                    <p class="text-red-700 text-sm">{{ session('error') }}</p>
-                </div>
-            @endif
-
-            @if (session('success'))
-                <div class="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg">
-                    <p class="text-green-700 text-sm">{{ session('success') }}</p>
-                </div>
-            @endif
 
             <!-- Form -->
             <form method="POST" action="{{ route('register') }}">

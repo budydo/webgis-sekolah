@@ -50,13 +50,14 @@ class AuthController extends Controller
     public function showRegister()
     {
         // Jika user belum login, arahkan ke login
-        if (!auth()->check()) {
+        if (!Auth::check()) {
             return redirect()->route('login')
                 ->with('info', 'Silakan login terlebih dahulu untuk mendaftarkan pengguna baru.');
         }
 
         // Jika user bukan super user, tolak
-        if (!auth()->user()->isSuperUser()) {
+        $user = Auth::user();
+        if (!$user || !$user->isSuperUser()) {
             return redirect()->route('dashboard')
                 ->with('error', 'Anda tidak memiliki akses untuk mendaftarkan pengguna. Hanya super user yang dapat melakukan ini.');
         }
@@ -70,7 +71,7 @@ class AuthController extends Controller
     public function register(Request $request)
     {
         // Cek apakah user adalah super user
-        if (!auth()->check() || !auth()->user()->isSuperUser()) {
+        if (!Auth::check() || !Auth::user()?->isSuperUser()) {
             return redirect()->route('dashboard')
                 ->with('error', 'Anda tidak memiliki akses untuk mendaftarkan pengguna.');
         }

@@ -1,0 +1,1196 @@
+
+   FAIL  Tests\Feature\SchoolEditFixTest
+  Γ¿» edit form submits to correct endpoint                                                                              2.72s  
+  Γ¿» create form uses correct form id                                                                                   1.54s  
+  ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ  
+   FAILED  Tests\Feature\SchoolEditFixTest > edit form submits to correct endpoint                                            
+  Expected: <!-- Confirmation Modal -->\r\n
+\r\n
+\r\n
+\n
+<!DOCTYPE html>\r\n
+<html lang="id">\r\n
+<head>\r\n
+    <meta charset="UTF-8">\r\n
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\r\n
+    <title>Edit Sekolah</title>\r\n
+    <script src="https://cdn.tailwindcss.com"></script>\r\n
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">\r\n
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />\r\n
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>\r\n
+    <style>\r\n
+        * {\r\n
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\r\n
+        }\r\n
+        .sidebar-active {\r\n
+            @apply bg-blue-50 border-l-4 border-blue-600 text-blue-600 font-semibold;\r\n
+        }\r\n
+        .stat-card {\r\n
+            @apply bg-white rounded-lg shadow-sm p-6 border border-gray-200;\r\n
+        }\r\n
+        .sidebar {\r\n
+            transition: all 0.3s ease;\r\n
+        }\r\n
+        .sidebar.collapsed {\r\n
+            width: 80px;\r\n
+        }\r\n
+        .sidebar-text {\r\n
+            transition: all 0.3s ease;\r\n
+            overflow: hidden;\r\n
+        }\r\n
+        .sidebar.collapsed .sidebar-text {\r\n
+            display: none;\r\n
+        }\r\n
+    </style>\r\n
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">\r\n
+<style>\r\n
+    #mapEdit {\r\n
+        height: 400px;\r\n
+        border-radius: 8px;\r\n
+        margin-top: 10px;\r\n
+        border: 2px solid #ddd;\r\n
+    }\r\n
+    \r\n
+    .map-info {\r\n
+        background-color: #f0f9ff;\r\n
+        border-left: 4px solid #3b82f6;\r\n
+        padding: 12px;\r\n
+        margin-top: 10px;\r\n
+        border-radius: 4px;\r\n
+        font-size: 14px;\r\n
+    }\r\n
+</style>\r\n
+</head>\r\n
+<body class="bg-gray-50">\r\n
+    <div class="flex h-screen bg-gray-50">\r\n
+        <!-- Sidebar -->\r\n
+        <div id="sidebar" class="sidebar w-64 bg-white border-r border-gray-200 shadow-sm flex flex-col hidden md:flex">\r\n
+            <!-- Logo/Brand -->\r\n
+            <div class="p-6 border-gray-200 flex items-center space-x-3 min-h-20 justify-center">\r\n
+                <i class="fas fa-map text-2xl text-blue-600"></i>\r\n
+                <div class="sidebar-text">\r\n
+                    <h1 class="text-lg font-bold text-gray-900">WebGIS</h1>\r\n
+                    <p class="text-xs text-gray-500">Makassar</p>\r\n
+                </div>\r\n
+            </div>\r\n
+\r\n
+            <!-- Navigation Menu -->\r\n
+            <nav class="flex-1 overflow-y-auto p-4 space-y-2">\r\n
+                <a href="http://localhost:8000/dashboard" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition text-gray-700 hover:text-blue-600 " title="Dashboard">\r\n
+                    <i class="fas fa-chart-line text-lg flex-shrink-0"></i>\r\n
+                    <span class="sidebar-text">Dashboard</span>\r\n
+                </a>\r\n
+                \r\n
+                <a href="http://localhost:8000/schools" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition text-gray-700 hover:text-blue-600 " title="Data Sekolah">\r\n
+                    <i class="fas fa-list text-lg flex-shrink-0"></i>\r\n
+                    <span class="sidebar-text">Data Sekolah</span>\r\n
+                </a>\r\n
+\r\n
+                <a href="http://localhost:8000/schools/create" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition text-gray-700 hover:text-blue-600 " title="Tambah Sekolah">\r\n
+                    <i class="fas fa-plus-circle text-lg flex-shrink-0"></i>\r\n
+                    <span class="sidebar-text">Tambah Sekolah</span>\r\n
+                </a>\r\n
+\r\n
+                <a href="http://localhost:8000/map" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition text-gray-700 hover:text-blue-600 " title="Peta Sekolah">\r\n
+                    <i class="fas fa-map text-lg flex-shrink-0"></i>\r\n
+                    <span class="sidebar-text">Peta Sekolah</span>\r\n
+                </a>\r\n
+\r\n
+                <div class="px-4 py-3 text-xs text-gray-500 font-semibold mt-6 mb-2 sidebar-text">INFORMASI</div>\r\n
+\r\n
+                <a href="http://localhost:8000/dashboard" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition text-gray-700 hover:text-blue-600" title="Beranda">\r\n
+                    <i class="fas fa-home text-lg flex-shrink-0"></i>\r\n
+                    <span class="sidebar-text">Beranda</span>\r\n
+                </a>\r\n
+\r\n
+                <a href="#" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition text-gray-700 hover:text-blue-600" title="Laporan">\r\n
+                    <i class="fas fa-file-pdf text-lg flex-shrink-0"></i>\r\n
+                    <span class="sidebar-text">Laporan</span>\r\n
+                </a>\r\n
+            </nav>\r\n
+\r\n
+            <!-- Footer -->\r\n
+            <div class="p-4 border-t border-gray-200 sidebar-text">\r\n
+                <div class="text-xs text-gray-600">\r\n
+                    <p class="font-semibold">Admin</p>\r\n
+                    <p class="text-gray-500">Jamar West</p>\r\n
+                </div>\r\n
+            </div>\r\n
+        </div>\r\n
+\r\n
+        <!-- Main Content -->\r\n
+        <div class="flex-1 flex flex-col overflow-hidden">\r\n
+            <!-- Top Navigation Bar -->\r\n
+            <div class="bg-white border-b border-gray-200 shadow-sm">\r\n
+                <div class="px-6 py-4 flex items-center justify-between">\r\n
+                    <div class="flex items-center space-x-4 flex-1">\r\n
+                        <!-- Sidebar Toggle -->\r\n
+                        <button id="sidebar-toggle" class="hidden md:block text-gray-600 hover:text-blue-600 transition">\r\n
+                            <i class="fas fa-bars text-xl"></i>\r\n
+                        </button>\r\n
+                        \r\n
+                        <!-- Search Bar -->\r\n
+                        <div class="hidden md:flex flex-1 max-w-md">\r\n
+                            <div class="relative w-full">\r\n
+                                <input type="text" placeholder="Search or type command..." class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" />\r\n
+                                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs">Γîÿ K</span>\r\n
+                            </div>\r\n
+                        </div>\r\n
+\r\n
+                        <!-- Mobile Menu Toggle -->\r\n
+                        <button id="menu-toggle" class="md:hidden text-gray-600 hover:text-blue-600">\r\n
+                            <i class="fas fa-bars text-xl"></i>\r\n
+                        </button>\r\n
+                    </div>\r\n
+\r\n
+                    <!-- Right Side Icons -->\r\n
+                    <div class="flex items-center space-x-4">\r\n
+                        <!-- Dark Mode Toggle -->\r\n
+                        <button class="text-gray-600 hover:text-gray-900 transition">\r\n
+                            <i class="fas fa-moon text-lg"></i>\r\n
+                        </button>\r\n
+\r\n
+                        <!-- Notifications -->\r\n
+                        <button class="relative text-gray-600 hover:text-gray-900 transition">\r\n
+                            <i class="fas fa-bell text-lg"></i>\r\n
+                            <span class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full"></span>\r\n
+                        </button>\r\n
+\r\n
+                        <!-- User Profile -->\r\n
+                        <div class="flex items-center space-x-3">\r\n
+                            <div class="hidden sm:block text-right">\r\n
+                                <p class="text-sm font-medium text-gray-900">Jamar West</p>\r\n
+                                <p class="text-xs text-gray-500">Admin</p>\r\n
+                            </div>\r\n
+                            <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center text-white font-semibold text-sm cursor-pointer hover:shadow-lg transition" onclick="document.getElementById('user-dropdown').classList.toggle('hidden')">\r\n
+                                J\r\n
+                            </div>\r\n
+                        </div>\r\n
+                    </div>\r\n
+                </div>\r\n
+\r\n
+                <!-- User Dropdown Menu -->\r\n
+                <div id="user-dropdown" class="hidden absolute top-20 right-6 bg-white border border-gray-200 rounded-lg shadow-lg py-2 z-50 min-w-max">\r\n
+                    <button onclick="document.getElementById('logout-modal').classList.remove('hidden')" class="w-full px-4 py-2 text-left text-sm text-red-600 hover:bg-red-50 flex items-center space-x-2">\r\n
+                        <i class="fas fa-sign-out-alt"></i>\r\n
+                        <span>Logout</span>\r\n
+                    </button>\r\n
+                </div>\r\n
+            </div>\r\n
+\r\n
+            <!-- Logout Modal -->\r\n
+            <div id="logout-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">\r\n
+                <div class="bg-white rounded-lg shadow-xl p-6 max-w-sm">\r\n
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Konfirmasi Logout</h3>\r\n
+                    <p class="text-gray-600 mb-6">Apakah Anda yakin ingin keluar dari aplikasi ini?</p>\r\n
+                    <div class="flex space-x-4">\r\n
+                        <button onclick="document.getElementById('logout-modal').classList.add('hidden')" class="flex-1 px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-800 rounded-lg font-medium transition">\r\n
+                            Batal\r\n
+                        </button>\r\n
+                        <form action="http://localhost:8000/logout" method="POST" class="flex-1">\r\n
+                            <input type="hidden" name="_token" value="waBfikpWUkRbVIRJaTH6gF7vABk0XeOrWQ9sBgwt" autocomplete="off">                            <button type="submit" class="w-full px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg font-medium transition">\r\n
+                                Logout\r\n
+                            </button>\r\n
+                        </form>\r\n
+                    </div>\r\n
+                </div>\r\n
+            </div>\r\n
+\r\n
+            <!-- Page Content -->\r\n
+            <div class="flex-1 overflow-auto">\r\n
+                                \r\n
+                <div class="p-6">\r\n
+                    <div class="mb-6">\r\n
+    <h2 class="text-3xl font-bold text-gray-800">Edit Data Sekolah</h2>\r\n
+    <p class="text-gray-600 mt-2">SMA Test</p>\r\n
+</div>\r\n
+\r\n
+<div class="grid grid-cols-3 gap-6">\r\n
+    <!-- Form -->\r\n
+    <div class="col-span-2">\r\n
+        <div class="bg-white shadow-lg rounded-lg p-8">\r\n
+            <form id="schoolForm" action="http://localhost:8000/schools/103" method="POST" enctype="multipart/form-data">\r\n
+                <input type="hidden" name="_token" value="waBfikpWUkRbVIRJaTH6gF7vABk0XeOrWQ9sBgwt" autocomplete="off">                <input type="hidden" name="_method" value="PUT">\r\n
+                <div class="mb-6">\r\n
+                    <label for="nama_sekolah" class="block text-sm font-semibold text-gray-700 mb-2">Nama Sekolah *</label>\r\n
+                    <input type="text" id="nama_sekolah" name="nama_sekolah" value="SMA Test" \r\n
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 "\r\n
+                           placeholder="Contoh: SMA Negeri 1 Makassar" required>\r\n
+                                    </div>\r\n
+\r\n
+                <div class="mb-6">\r\n
+                    <label for="alamat" class="block text-sm font-semibold text-gray-700 mb-2">Alamat *</label>\r\n
+                    <textarea id="alamat" name="alamat" rows="3" \r\n
+                              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 "\r\n
+                              placeholder="Masukkan alamat lengkap sekolah" required>Jalan Test</textarea>\r\n
+                                    </div>\r\n
+\r\n
+                <div class="grid grid-cols-2 gap-6 mb-6">\r\n
+                    <div>\r\n
+                        <label for="latitude" class="block text-sm font-semibold text-gray-700 mb-2">Latitude *</label>\r\n
+                        <input type="number" id="latitude" name="latitude" value="-8.6753" step="0.00000001"\r\n
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 "\r\n
+                               placeholder="-5.16" required>\r\n
+                        <p class="text-xs text-gray-500 mt-1">Klik peta untuk ubah koordinat</p>\r\n
+                                            </div>\r\n
+                    <div>\r\n
+                        <label for="longitude" class="block text-sm font-semibold text-gray-700 mb-2">Longitude *</label>\r\n
+                        <input type="number" id="longitude" name="longitude" value="120.4437" step="0.00000001"\r\n
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 "\r\n
+                               placeholder="119.40" required>\r\n
+                        <p class="text-xs text-gray-500 mt-1">Klik peta untuk ubah koordinat</p>\r\n
+                                            </div>\r\n
+                </div>\r\n
+\r\n
+                <div class="grid grid-cols-2 gap-6 mb-6">\r\n
+                    <div>\r\n
+                        <label for="tahun_pembangunan" class="block text-sm font-semibold text-gray-700 mb-2">Tahun Pembangunan *</label>\r\n
+                        <input type="number" id="tahun_pembangunan" name="tahun_pembangunan" value="2000"\r\n
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 "\r\n
+                               placeholder="2000" required>\r\n
+                                            </div>\r\n
+                    <div>\r\n
+                        <label for="jumlah_siswa" class="block text-sm font-semibold text-gray-700 mb-2">Jumlah Siswa *</label>\r\n
+                        <input type="number" id="jumlah_siswa" name="jumlah_siswa" value="500"\r\n
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 "\r\n
+                               placeholder="500" required>\r\n
+                                            </div>\r\n
+                </div>\r\n
+\r\n
+                <div class="grid grid-cols-2 gap-6 mb-6">\r\n
+                    <div>\r\n
+                        <label for="jenis_sekolah" class="block text-sm font-semibold text-gray-700 mb-2">Jenis Sekolah *</label>\r\n
+                        <select id="jenis_sekolah" name="jenis_sekolah" \r\n
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 "\r\n
+                                required>\r\n
+                            <option value="">-- Pilih Jenis Sekolah --</option>\r\n
+                            <option value="SMA" selected>SMA</option>\r\n
+                            <option value="SMK" >SMK</option>\r\n
+                            <option value="MAN" >MAN</option>\r\n
+                        </select>\r\n
+                                            </div>\r\n
+                    <div>\r\n
+                        <label for="status" class="block text-sm font-semibold text-gray-700 mb-2">Status *</label>\r\n
+                        <select id="status" name="status" \r\n
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 "\r\n
+                                required>\r\n
+                            <option value="">-- Pilih Status --</option>\r\n
+                            <option value="Negeri" selected>Negeri</option>\r\n
+                            <option value="Swasta" >Swasta</option>\r\n
+                        </select>\r\n
+                                            </div>\r\n
+                </div>\r\n
+\r\n
+                <div class="mb-6">\r\n
+                    <label for="kepala_sekolah" class="block text-sm font-semibold text-gray-700 mb-2">Nama Kepala Sekolah *</label>\r\n
+                    <input type="text" id="kepala_sekolah" name="kepala_sekolah" value="Drs. Test" \r\n
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 "\r\n
+                           placeholder="Contoh: Drs. Ahmad Saputra, M.Pd" required>\r\n
+                                    </div>\r\n
+\r\n
+                <div class="grid grid-cols-2 gap-6 mb-6">\r\n
+                    <div>\r\n
+                        <label for="guru_bersertifikat" class="block text-sm font-semibold text-gray-700 mb-2">Jumlah Guru Bersertifikat *</label>\r\n
+                        <input type="number" id="guru_bersertifikat" name="guru_bersertifikat" value="20"\r\n
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 "\r\n
+                               placeholder="0" min="0" required>\r\n
+                                            </div>\r\n
+                    <div class="flex items-end">\r\n
+                        <label for="fasilitas_lengkap" class="flex items-center space-x-3 cursor-pointer">\r\n
+                            <input type="checkbox" id="fasilitas_lengkap" name="fasilitas_lengkap" value="1" \r\n
+                                   class="w-5 h-5 border-gray-300 rounded focus:ring-2 focus:ring-blue-500" \r\n
+                                   checked>\r\n
+                            <span class="text-sm font-semibold text-gray-700">Fasilitas Lengkap</span>\r\n
+                        </label>\r\n
+                    </div>\r\n
+                </div>\r\n
+\r\n
+                <div class="mb-6">\r\n
+                    <label for="foto" class="block text-sm font-semibold text-gray-700 mb-2">Foto Sekolah (Opsional)</label>\r\n
+                                        <div class="flex items-center justify-center w-full">\r\n
+                        <label for="foto" class="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50">\r\n
+                            <div class="flex flex-col items-center justify-center pt-5 pb-6">\r\n
+                                <i class="fas fa-cloud-upload-alt text-3xl text-gray-400 mb-2"></i>\r\n
+                                <p class="text-sm text-gray-600"><span class="font-semibold">Klik untuk upload</span> atau drag & drop</p>\r\n
+                                <p class="text-xs text-gray-500">PNG, JPG, GIF (Max. 2MB)</p>\r\n
+                            </div>\r\n
+                            <input id="foto" type="file" name="foto" class="hidden" accept="image/*">\r\n
+                        </label>\r\n
+                    </div>\r\n
+                    <div id="fotoPreview" class="mt-4"></div>\r\n
+                                    </div>\r\n
+\r\n
+                <div class="flex justify-between pt-6 border-t">\r\n
+                    <a href="http://localhost:8000/schools" class="bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-6 rounded-lg transition">\r\n
+                        Batal\r\n
+                    </a>\r\n
+                    <button type="button" id="submitBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-lg transition">\r\n
+                        <i class="fas fa-save mr-2"></i>Update Data\r\n
+                    </button>\r\n
+                </div>\r\n
+            </form>\r\n
+        </div>\r\n
+    </div>\r\n
+\r\n
+    <!-- Map -->\r\n
+    <div class="col-span-1">\r\n
+        <div class="bg-white shadow-lg rounded-lg p-4">\r\n
+            <h3 class="text-lg font-semibold text-gray-800 mb-3">\r\n
+                <i class="fas fa-map text-blue-600 mr-2"></i>Peta Lokasi\r\n
+            </h3>\r\n
+            <div id="mapEdit"></div>\r\n
+            <div class="map-info" id="mapInfo">\r\n
+                <i class="fas fa-map-pin text-blue-600 mr-2"></i>\r\n
+                Lokasi saat ini ditampilkan di peta\r\n
+            </div>\r\n
+        </div>\r\n
+    </div>\r\n
+</div>\r\n
+\r\n
+<!-- Confirmation Modal -->\r\n
+<div id="confirmModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center">\r\n
+    <div class="bg-white rounded-lg shadow-xl max-w-md w-full mx-4">\r\n
+        <div class="bg-blue-600 text-white px-6 py-4 rounded-t-lg">\r\n
+            <h3 class="text-lg font-semibold flex items-center">\r\n
+                <i class="fas fa-check-circle mr-2"></i>Konfirmasi Perubahan Data\r\n
+            </h3>\r\n
+        </div>\r\n
+        <div class="p-6">\r\n
+            <p class="text-gray-700 mb-4">Pastikan data berikut sudah benar sebelum diupdate:</p>\r\n
+            <div id="confirmContent" class="bg-gray-50 rounded p-4 mb-6 text-sm space-y-2"></div>\r\n
+            <div class="flex gap-3">\r\n
+                <button type="button" id="cancelBtn" class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded-lg transition">\r\n
+                    Batal\r\n
+                </button>\r\n
+                <button type="button" id="confirmBtn" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition">\r\n
+                    Ya, Update Data\r\n
+                </button>\r\n
+            </div>\r\n
+        </div>\r\n
+    </div>\r\n
+</div>\r\n
+                </div>\r\n
+            </div>\r\n
+        </div>\r\n
+    </div>\r\n
+\r\n
+    <!-- Mobile Menu (Hidden by default) -->\r\n
+    <div id="mobile-menu" class="fixed inset-0 bg-black bg-opacity-50 hidden md:hidden z-40">\r\n
+        <div class="w-64 bg-white h-full overflow-y-auto shadow-lg">\r\n
+            <div class="p-6 border-b border-gray-200 flex items-center space-x-3">\r\n
+                <i class="fas fa-map text-2xl text-blue-600"></i>\r\n
+                <div>\r\n
+                    <h1 class="text-lg font-bold text-gray-900">WebGIS</h1>\r\n
+                    <p class="text-xs text-gray-500">Makassar</p>\r\n
+                </div>\r\n
+            </div>\r\n
+\r\n
+            <nav class="p-4 space-y-2">\r\n
+                <a href="http://localhost:8000/dashboard" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition text-gray-700 hover:text-blue-600">\r\n
+                    <i class="fas fa-chart-line text-lg"></i>\r\n
+                    <span>Dashboard</span>\r\n
+                </a>\r\n
+                \r\n
+                <a href="http://localhost:8000/schools" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition text-gray-700 hover:text-blue-600">\r\n
+                    <i class="fas fa-list text-lg"></i>\r\n
+                    <span>Data Sekolah</span>\r\n
+                </a>\r\n
+\r\n
+                <a href="http://localhost:8000/schools/create" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition text-gray-700 hover:text-blue-600">\r\n
+                    <i class="fas fa-plus-circle text-lg"></i>\r\n
+                    <span>Tambah Sekolah</span>\r\n
+                </a>\r\n
+\r\n
+                <a href="http://localhost:8000/map" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition text-gray-700 hover:text-blue-600">\r\n
+                    <i class="fas fa-map text-lg"></i>\r\n
+                    <span>Peta Sekolah</span>\r\n
+                </a>\r\n
+\r\n
+                <a href="http://localhost:8000/dashboard" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition text-gray-700 hover:text-blue-600">\r\n
+                    <i class="fas fa-home text-lg"></i>\r\n
+                    <span>Beranda</span>\r\n
+                </a>\r\n
+            </nav>\r\n
+        </div>\r\n
+    </div>\r\n
+\r\n
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>\r\n
+    <script>\r\n
+        // Mobile Menu Toggle\r\n
+        document.getElementById('menu-toggle')?.addEventListener('click', function() {\r\n
+            document.getElementById('mobile-menu').classList.toggle('hidden');\r\n
+        });\r\n
+\r\n
+        document.getElementById('mobile-menu')?.addEventListener('click', function(e) {\r\n
+            if (e.target === this) {\r\n
+                this.classList.add('hidden');\r\n
+            }\r\n
+        });\r\n
+\r\n
+        // Sidebar Toggle (Desktop)\r\n
+        document.getElementById('sidebar-toggle')?.addEventListener('click', function() {\r\n
+            const sidebar = document.getElementById('sidebar');\r\n
+            sidebar.classList.toggle('collapsed');\r\n
+            \r\n
+            // Save preference to localStorage\r\n
+            const isCollapsed = sidebar.classList.contains('collapsed');\r\n
+            localStorage.setItem('sidebar-collapsed', isCollapsed);\r\n
+        });\r\n
+\r\n
+        // Restore sidebar state on page load\r\n
+        window.addEventListener('load', function() {\r\n
+            const isCollapsed = localStorage.getItem('sidebar-collapsed') === 'true';\r\n
+            if (isCollapsed) {\r\n
+                document.getElementById('sidebar').classList.add('collapsed');\r\n
+            }\r\n
+        });\r\n
+\r\n
+        // User Dropdown\r\n
+        document.addEventListener('click', function(e) {\r\n
+            const userDropdown = document.getElementById('user-dropdown');\r\n
+            const userButton = e.target.closest('.w-10.h-10');\r\n
+            \r\n
+            if (userButton && userButton.querySelector('.text-white')) {\r\n
+                // This is the user avatar button\r\n
+                return;\r\n
+            }\r\n
+            \r\n
+            if (!e.target.closest('.w-10.h-10') && !userDropdown.contains(e.target)) {\r\n
+                userDropdown.classList.add('hidden');\r\n
+            }\r\n
+        });\r\n
+    </script>\r\n
+\r\n
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>\r\n
+<script>\r\n
+    // Inisialisasi peta\r\n
+    const mapEdit = L.map('mapEdit').setView([-5.16, 119.40], 12);\r\n
+\r\n
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {\r\n
+        attribution: '┬⌐ OpenStreetMap contributors',\r\n
+        maxZoom: 19,\r\n
+    }).addTo(mapEdit);\r\n
+\r\n
+    let currentMarker = null;\r\n
+\r\n
+    // Set initial marker\r\n
+    const latInit = -8.6753;\r\n
+    const lngInit = 120.4437;\r\n
+    currentMarker = L.marker([latInit, lngInit]).addTo(mapEdit).bindPopup('Lokasi Saat Ini').openPopup();\r\n
+    mapEdit.setView([latInit, lngInit], 14);\r\n
+\r\n
+    // Click on map untuk ubah coordinates\r\n
+    mapEdit.on('click', function(e) {\r\n
+        const lat = e.latlng.lat.toFixed(8);\r\n
+        const lng = e.latlng.lng.toFixed(8);\r\n
+\r\n
+        // Update input fields\r\n
+        document.getElementById('latitude').value = lat;\r\n
+        document.getElementById('longitude').value = lng;\r\n
+\r\n
+        // Remove old marker\r\n
+        if (currentMarker) {\r\n
+            mapEdit.removeLayer(currentMarker);\r\n
+        }\r\n
+\r\n
+        // Add new marker\r\n
+        currentMarker = L.marker([lat, lng]).addTo(mapEdit)\r\n
+            .bindPopup(`<strong>Lokasi Baru</strong><br>Lat: ${lat}<br>Lng: ${lng}`)\r\n
+            .openPopup();\r\n
+\r\n
+        // Update info\r\n
+        document.getElementById('mapInfo').innerHTML = \r\n
+            `<i class="fas fa-map-pin text-green-600 mr-2"></i><strong>Lokasi diperbarui:</strong><br>Latitude: ${lat}<br>Longitude: ${lng}`;\r\n
+    });\r\n
+\r\n
+    // Preview foto\r\n
+    document.getElementById('foto').addEventListener('change', function(e) {\r\n
+        const file = e.target.files[0];\r\n
+        if (file) {\r\n
+            const reader = new FileReader();\r\n
+            reader.onload = function(event) {\r\n
+                document.getElementById('fotoPreview').innerHTML = \r\n
+                    `<img src="${event.target.result}" alt="Preview" class="w-full h-40 object-cover rounded-lg shadow">`;\r\n
+            };\r\n
+            reader.readAsDataURL(file);\r\n
+        }\r\n
+    });\r\n
+\r\n
+    // Form submission with validation\r\n
+    document.getElementById('submitBtn').addEventListener('click', function(e) {\r\n
+        e.preventDefault();\r\n
+\r\n
+        // Validasi form\r\n
+        const nama = document.getElementById('nama_sekolah').value.trim();\r\n
+        const alamat = document.getElementById('alamat').value.trim();\r\n
+        const latitude = document.getElementById('latitude').value.trim();\r\n
+        const longitude = document.getElementById('longitude').value.trim();\r\n
+        const tahunPembangunan = document.getElementById('tahun_pembangunan').value.trim();\r\n
+        const jumlahSiswa = document.getElementById('jumlah_siswa').value.trim();\r\n
+        const kepalaSekolah = document.getElementById('kepala_sekolah').value.trim();\r\n
+        const jenisSekolah = document.getElementById('jenis_sekolah').value;\r\n
+        const status = document.getElementById('status').value;\r\n
+        const guruBersertifikat = document.getElementById('guru_bersertifikat').value.trim();\r\n
+\r\n
+        // Validasi field wajib\r\n
+        const errors = [];\r\n
+        if (!nama) errors.push('Nama sekolah tidak boleh kosong');\r\n
+        if (!alamat) errors.push('Alamat tidak boleh kosong');\r\n
+        if (!latitude || !longitude) errors.push('Lokasi peta harus dipilih');\r\n
+        if (!tahunPembangunan) errors.push('Tahun pembangunan tidak boleh kosong');\r\n
+        if (!jumlahSiswa) errors.push('Jumlah siswa tidak boleh kosong');\r\n
+        if (!kepalaSekolah) errors.push('Nama kepala sekolah tidak boleh kosong');\r\n
+        if (!jenisSekolah) errors.push('Jenis sekolah harus dipilih');\r\n
+        if (!status) errors.push('Status harus dipilih');\r\n
+        if (guruBersertifikat === '') errors.push('Jumlah guru bersertifikat tidak boleh kosong');\r\n
+\r\n
+        // Validasi tahun pembangunan (harus 4 digit)\r\n
+        if (tahunPembangunan && !/^\d{4}$/.test(tahunPembangunan)) {\r\n
+            errors.push('Tahun pembangunan harus 4 digit');\r\n
+        }\r\n
+\r\n
+        // Validasi latitude dan longitude (range Indonesia)\r\n
+        if (latitude && longitude) {\r\n
+            const lat = parseFloat(latitude);\r\n
+            const lng = parseFloat(longitude);\r\n
+            if (lat < -11 || lat > 6 || lng < 95 || lng > 141) {\r\n
+                errors.push('Koordinat tidak dalam range Indonesia');\r\n
+            }\r\n
+        }\r\n
+\r\n
+        // Jika ada error, tampilkan\r\n
+        if (errors.length > 0) {\r\n
+            alert('Validasi Error:\n\n' + errors.join('\n'));\r\n
+            return;\r\n
+        }\r\n
+\r\n
+        // Buat summary\r\n
+        const fotoFile = document.getElementById('foto').files[0];\r\n
+        const fasilitas = document.getElementById('fasilitas_lengkap').checked ? 'Ya' : 'Tidak';\r\n
+        const summary = `Nama: ${nama}\r\n
+Alamat: ${alamat}\r\n
+Jenis: ${jenisSekolah}\r\n
+Status: ${status}\r\n
+Koordinat: ${latitude}, ${longitude}\r\n
+Tahun: ${tahunPembangunan}\r\n
+Jumlah Siswa: ${jumlahSiswa}\r\n
+Kepala: ${kepalaSekolah}\r\n
+Guru: ${guruBersertifikat}\r\n
+Fasilitas: ${fasilitas}\r\n
+${fotoFile ? `Foto Baru: ${fotoFile.name}` : ''}`;\r\n
+\r\n
+        // Tampilkan confirmation modal\r\n
+        if (confirm('Konfirmasi Perubahan Data:\n\n' + summary + '\n\nLanjutkan penyimpanan?')) {\r\n
+            // Disable tombol dan tampilkan loading\r\n
+            const submitBtn = document.getElementById('submitBtn');\r\n
+            submitBtn.disabled = true;\r\n
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Menyimpan...';\r\n
+\r\n
+            // Submit form\r\n
+            setTimeout(() => {\r\n
+                document.getElementById('schoolForm').submit();\r\n
+            }, 500);\r\n
+        }\r\n
+    });\r\n
+</script>\r\n
+</body>\r\n
+</html>\r\n
+
+
+  To contain: id=&quot;schoolForm&quot;
+
+  at tests\Feature\SchoolEditFixTest.php:42
+     38Γûò         $response = $this->actingAs($user)->get("/schools/{$school->id}/edit");
+     39Γûò 
+     40Γûò         // Assert: Check yang form memiliki correct ID dan action
+     41Γûò         $response->assertStatus(200);
+  Γ₧£  42Γûò         $response->assertSee('id="schoolForm"');
+     43Γûò         $response->assertSee('action="' . route('schools.update', $school) . '"');
+     44Γûò         $response->assertSee('method="POST"');
+     45Γûò         $response->assertSee('@method(\'PUT\')');
+     46Γûò
+
+  ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ  
+   FAILED  Tests\Feature\SchoolEditFixTest > create form uses correct form id                                                 
+  Expected: <!DOCTYPE html>\r\n
+<html lang="id">\r\n
+<head>\r\n
+    <meta charset="UTF-8">\r\n
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\r\n
+    <title>Tambah Sekolah</title>\r\n
+    <script src="https://cdn.tailwindcss.com"></script>\r\n
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">\r\n
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />\r\n
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>\r\n
+    <style>\r\n
+        * {\r\n
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\r\n
+        }\r\n
+        .sidebar-active {\r\n
+            @apply bg-blue-50 border-l-4 border-blue-600 text-blue-600 font-semibold;\r\n
+        }\r\n
+        .stat-card {\r\n
+            @apply bg-white rounded-lg shadow-sm p-6 border border-gray-200;\r\n
+        }\r\n
+        .sidebar {\r\n
+            transition: all 0.3s ease;\r\n
+        }\r\n
+        .sidebar.collapsed {\r\n
+            width: 80px;\r\n
+        }\r\n
+        .sidebar-text {\r\n
+            transition: all 0.3s ease;\r\n
+            overflow: hidden;\r\n
+        }\r\n
+        .sidebar.collapsed .sidebar-text {\r\n
+            display: none;\r\n
+        }\r\n
+    </style>\r\n
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">\r\n
+<style>\r\n
+    #mapCreate {\r\n
+        height: 400px;\r\n
+        border-radius: 8px;\r\n
+        margin-top: 10px;\r\n
+        border: 2px solid #ddd;\r\n
+    }\r\n
+    \r\n
+    .map-info {\r\n
+        background-color: #f0f9ff;\r\n
+        border-left: 4px solid #3b82f6;\r\n
+        padding: 12px;\r\n
+        margin-top: 10px;\r\n
+        border-radius: 4px;\r\n
+        font-size: 14px;\r\n
+    }\r\n
+</style>\r\n
+</head>\r\n
+<body class="bg-gray-50">\r\n
+    <div class="flex h-screen bg-gray-50">\r\n
+        <!-- Sidebar -->\r\n
+        <div id="sidebar" class="sidebar w-64 bg-white border-r border-gray-200 shadow-sm flex flex-col hidden md:flex">\r\n
+            <!-- Logo/Brand -->\r\n
+            <div class="p-6 border-gray-200 flex items-center space-x-3 min-h-20 justify-center">\r\n
+                <i class="fas fa-map text-2xl text-blue-600"></i>\r\n
+                <div class="sidebar-text">\r\n
+                    <h1 class="text-lg font-bold text-gray-900">WebGIS</h1>\r\n
+                    <p class="text-xs text-gray-500">Makassar</p>\r\n
+                </div>\r\n
+            </div>\r\n
+\r\n
+            <!-- Navigation Menu -->\r\n
+            <nav class="flex-1 overflow-y-auto p-4 space-y-2">\r\n
+                <a href="http://localhost:8000/dashboard" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition text-gray-700 hover:text-blue-600 " title="Dashboard">\r\n
+                    <i class="fas fa-chart-line text-lg flex-shrink-0"></i>\r\n
+                    <span class="sidebar-text">Dashboard</span>\r\n
+                </a>\r\n
+                \r\n
+                <a href="http://localhost:8000/schools" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition text-gray-700 hover:text-blue-600 " title="Data Sekolah">\r\n
+                    <i class="fas fa-list text-lg flex-shrink-0"></i>\r\n
+                    <span class="sidebar-text">Data Sekolah</span>\r\n
+                </a>\r\n
+\r\n
+                <a href="http://localhost:8000/schools/create" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition text-gray-700 hover:text-blue-600 bg-blue-50 text-blue-600 font-semibold border-l-4 border-blue-600" title="Tambah Sekolah">\r\n
+                    <i class="fas fa-plus-circle text-lg flex-shrink-0"></i>\r\n
+                    <span class="sidebar-text">Tambah Sekolah</span>\r\n
+                </a>\r\n
+\r\n
+                <a href="http://localhost:8000/map" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition text-gray-700 hover:text-blue-600 " title="Peta Sekolah">\r\n
+                    <i class="fas fa-map text-lg flex-shrink-0"></i>\r\n
+                    <span class="sidebar-text">Peta Sekolah</span>\r\n
+                </a>\r\n
+\r\n
+                <div class="px-4 py-3 text-xs text-gray-500 font-semibold mt-6 mb-2 sidebar-text">INFORMASI</div>\r\n
+\r\n
+                <a href="http://localhost:8000/dashboard" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition text-gray-700 hover:text-blue-600" title="Beranda">\r\n
+                    <i class="fas fa-home text-lg flex-shrink-0"></i>\r\n
+                    <span class="sidebar-text">Beranda</span>\r\n
+                </a>\r\n
+\r\n
+                <a href="#" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition text-gray-700 hover:text-blue-600" title="Laporan">\r\n
+                    <i class="fas fa-file-pdf text-lg flex-shrink-0"></i>\r\n
+                    <span class="sidebar-text">Laporan</span>\r\n
+                </a>\r\n
+            </nav>\r\n
+\r\n
+            <!-- Footer -->\r\n
+            <div class="p-4 border-t border-gray-200 sidebar-text">\r\n
+                <div class="text-xs text-gray-600">\r\n
+                    <p class="font-semibold">Admin</p>\r\n
+                    <p class="text-gray-500">Elmer Langosh I</p>\r\n
+                </div>\r\n
+            </div>\r\n
+        </div>\r\n
+\r\n
+        <!-- Main Content -->\r\n
+        <div class="flex-1 flex flex-col overflow-hidden">\r\n
+            <!-- Top Navigation Bar -->\r\n
+            <div class="bg-white border-b border-gray-200 shadow-sm">\r\n
+                <div class="px-6 py-4 flex items-center justify-between">\r\n
+                    <div class="flex items-center space-x-4 flex-1">\r\n
+                        <!-- Sidebar Toggle -->\r\n
+                        <button id="sidebar-toggle" class="hidden md:block text-gray-600 hover:text-blue-600 transition">\r\n
+                            <i class="fas fa-bars text-xl"></i>\r\n
+                        </button>\r\n
+                        \r\n
+                        <!-- Search Bar -->\r\n
+                        <div class="hidden md:flex flex-1 max-w-md">\r\n
+                            <div class="relative w-full">\r\n
+                                <input type="text" placeholder="Search or type command..." class="w-full px-4 py-2 border border-gray-300 rounded-lg text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" />\r\n
+                                <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs">Γîÿ K</span>\r\n
+                            </div>\r\n
+                        </div>\r\n
+\r\n
+                        <!-- Mobile Menu Toggle -->\r\n
+                        <button id="menu-toggle" class="md:hidden text-gray-600 hover:text-blue-600">\r\n
+                            <i class="fas fa-bars text-xl"></i>\r\n
+                        </button>\r\n
+                    </div>\r\n
+\r\n
+                    <!-- Right Side Icons -->\r\n
+                    <div class="flex items-center space-x-4">\r\n
+                        <!-- Dark Mode Toggle -->\r\n
+                        <button class="text-gray-600 hover:text-gray-900 transition">\r\n
+                            <i class="fas fa-moon text-lg"></i>\r\n
+                        </button>\r\n
+\r\n
+                        <!-- Notifications -->\r\n
+                        <button class="relative text-gray-600 hover:text-gray-900 transition">\r\n
+                            <i class="fas fa-bell text-lg"></i>\r\n
+                            <span class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full"></span>\r\n
+                        </button>\r\n
+\r\n
+                        <!-- User Profile -->\r\n
+                        <div class="flex items-center space-x-3">\r\n
+                            <div class="hidden sm:block text-right">\r\n
+                                <p class="text-sm font-medium text-gray-900">Elmer Langosh I</p>\r\n
+                                <p class="text-xs text-gray-500">Admin</p>\r\n
+                            </div>\r\n
+                            <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center text-white font-semibold text-sm cursor-pointer hover:shadow-lg transition" onclick="document.getElementById('user-dropdown').classList.toggle('hidden')">\r\n
+                                E\r\n
+                            </div>\r\n
+                        </div>\r\n
+                    </div>\r\n
+                </div>\r\n
+\r\n
+                <!-- User Dropdown Menu -->\r\n
+                <div id="user-dropdown" class="hidden absolute top-20 right-6 bg-white border border-gray-200 rounded-lg shadow-lg py-2 z-50 min-w-max">\r\n
+                    <button onclick="document.getElementById('logout-modal').classList.remove('hidden')" class="w-full px-4 py-2 text-left text-sm text-red-600 hover:bg-red-50 flex items-center space-x-2">\r\n
+                        <i class="fas fa-sign-out-alt"></i>\r\n
+                        <span>Logout</span>\r\n
+                    </button>\r\n
+                </div>\r\n
+            </div>\r\n
+\r\n
+            <!-- Logout Modal -->\r\n
+            <div id="logout-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">\r\n
+                <div class="bg-white rounded-lg shadow-xl p-6 max-w-sm">\r\n
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Konfirmasi Logout</h3>\r\n
+                    <p class="text-gray-600 mb-6">Apakah Anda yakin ingin keluar dari aplikasi ini?</p>\r\n
+                    <div class="flex space-x-4">\r\n
+                        <button onclick="document.getElementById('logout-modal').classList.add('hidden')" class="flex-1 px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-800 rounded-lg font-medium transition">\r\n
+                            Batal\r\n
+                        </button>\r\n
+                        <form action="http://localhost:8000/logout" method="POST" class="flex-1">\r\n
+                            <input type="hidden" name="_token" value="c9gtvUgegcHafpPxEGzc8lBJ2LJF854GDzvXJLOD" autocomplete="off">                            <button type="submit" class="w-full px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg font-medium transition">\r\n
+                                Logout\r\n
+                            </button>\r\n
+                        </form>\r\n
+                    </div>\r\n
+                </div>\r\n
+            </div>\r\n
+\r\n
+            <!-- Page Content -->\r\n
+            <div class="flex-1 overflow-auto">\r\n
+                                \r\n
+                <div class="p-6">\r\n
+                    <div class="mb-6">\r\n
+    <h2 class="text-3xl font-bold text-gray-800">Tambah Data Sekolah Baru</h2>\r\n
+    <p class="text-gray-600 mt-2">Klik pada peta untuk mengisi koordinat otomatis</p>\r\n
+</div>\r\n
+\r\n
+<div class="grid grid-cols-3 gap-6">\r\n
+    <!-- Form -->\r\n
+    <div class="col-span-2">\r\n
+        <div class="bg-white shadow-lg rounded-lg p-8">\r\n
+            <form id="schoolForm" action="http://localhost:8000/schools" method="POST" enctype="multipart/form-data">\r\n
+                <input type="hidden" name="_token" value="c9gtvUgegcHafpPxEGzc8lBJ2LJF854GDzvXJLOD" autocomplete="off">\r\n
+                <div class="mb-6">\r\n
+                    <label for="nama_sekolah" class="block text-sm font-semibold text-gray-700 mb-2">Nama Sekolah *</label>\r\n
+                    <input type="text" id="nama_sekolah" name="nama_sekolah" value="" \r\n
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 "\r\n
+                           placeholder="Contoh: SMA Negeri 1 Makassar" required>\r\n
+                                    </div>\r\n
+\r\n
+                <div class="mb-6">\r\n
+                    <label for="alamat" class="block text-sm font-semibold text-gray-700 mb-2">Alamat *</label>\r\n
+                    <textarea id="alamat" name="alamat" rows="3" \r\n
+                              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 "\r\n
+                              placeholder="Masukkan alamat lengkap sekolah" required></textarea>\r\n
+                                    </div>\r\n
+\r\n
+                <div class="grid grid-cols-2 gap-6 mb-6">\r\n
+                    <div>\r\n
+                        <label for="latitude" class="block text-sm font-semibold text-gray-700 mb-2">Latitude *</label>\r\n
+                        <input type="number" id="latitude" name="latitude" value="" step="0.00000001"\r\n
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 "\r\n
+                               placeholder="-5.16" required>\r\n
+                        <p class="text-xs text-gray-500 mt-1">Klik peta untuk isi otomatis</p>\r\n
+                                            </div>\r\n
+                    <div>\r\n
+                        <label for="longitude" class="block text-sm font-semibold text-gray-700 mb-2">Longitude *</label>\r\n
+                        <input type="number" id="longitude" name="longitude" value="" step="0.00000001"\r\n
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 "\r\n
+                               placeholder="119.40" required>\r\n
+                        <p class="text-xs text-gray-500 mt-1">Klik peta untuk isi otomatis</p>\r\n
+                                            </div>\r\n
+                </div>\r\n
+\r\n
+                <div class="grid grid-cols-2 gap-6 mb-6">\r\n
+                    <div>\r\n
+                        <label for="tahun_pembangunan" class="block text-sm font-semibold text-gray-700 mb-2">Tahun Pembangunan *</label>\r\n
+                        <input type="number" id="tahun_pembangunan" name="tahun_pembangunan" value=""\r\n
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 "\r\n
+                               placeholder="2000" required>\r\n
+                                            </div>\r\n
+                    <div>\r\n
+                        <label for="jumlah_siswa" class="block text-sm font-semibold text-gray-700 mb-2">Jumlah Siswa *</label>\r\n
+                        <input type="number" id="jumlah_siswa" name="jumlah_siswa" value=""\r\n
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 "\r\n
+                               placeholder="500" required>\r\n
+                                            </div>\r\n
+                </div>\r\n
+\r\n
+                <div class="grid grid-cols-2 gap-6 mb-6">\r\n
+                    <div>\r\n
+                        <label for="jenis_sekolah" class="block text-sm font-semibold text-gray-700 mb-2">Jenis Sekolah *</label>\r\n
+                        <select id="jenis_sekolah" name="jenis_sekolah" \r\n
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 "\r\n
+                                required>\r\n
+                            <option value="">-- Pilih Jenis Sekolah --</option>\r\n
+                            <option value="SMA" >SMA</option>\r\n
+                            <option value="SMK" >SMK</option>\r\n
+                            <option value="MAN" >MAN</option>\r\n
+                        </select>\r\n
+                                            </div>\r\n
+                    <div>\r\n
+                        <label for="status" class="block text-sm font-semibold text-gray-700 mb-2">Status *</label>\r\n
+                        <select id="status" name="status" \r\n
+                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 "\r\n
+                                required>\r\n
+                            <option value="">-- Pilih Status --</option>\r\n
+                            <option value="Negeri" >Negeri</option>\r\n
+                            <option value="Swasta" >Swasta</option>\r\n
+                        </select>\r\n
+                                            </div>\r\n
+                </div>\r\n
+\r\n
+                <div class="mb-6">\r\n
+                    <label for="kepala_sekolah" class="block text-sm font-semibold text-gray-700 mb-2">Nama Kepala Sekolah *</label>\r\n
+                    <input type="text" id="kepala_sekolah" name="kepala_sekolah" value="" \r\n
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 "\r\n
+                           placeholder="Contoh: Drs. Ahmad Saputra, M.Pd" required>\r\n
+                                    </div>\r\n
+\r\n
+                <div class="grid grid-cols-2 gap-6 mb-6">\r\n
+                    <div>\r\n
+                        <label for="guru_bersertifikat" class="block text-sm font-semibold text-gray-700 mb-2">Jumlah Guru Bersertifikat *</label>\r\n
+                        <input type="number" id="guru_bersertifikat" name="guru_bersertifikat" value=""\r\n
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 "\r\n
+                               placeholder="0" min="0" required>\r\n
+                                            </div>\r\n
+                    <div class="flex items-end">\r\n
+                        <label for="fasilitas_lengkap" class="flex items-center space-x-3 cursor-pointer">\r\n
+                            <input type="checkbox" id="fasilitas_lengkap" name="fasilitas_lengkap" value="1" \r\n
+                                   class="w-5 h-5 border-gray-300 rounded focus:ring-2 focus:ring-blue-500" \r\n
+                                   >\r\n
+                            <span class="text-sm font-semibold text-gray-700">Fasilitas Lengkap</span>\r\n
+                        </label>\r\n
+                    </div>\r\n
+                </div>\r\n
+\r\n
+                <div class="mb-6">\r\n
+                    <label for="foto" class="block text-sm font-semibold text-gray-700 mb-2">Foto Sekolah (Opsional)</label>\r\n
+                    <div class="flex items-center justify-center w-full">\r\n
+                        <label for="foto" class="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50">\r\n
+                            <div class="flex flex-col items-center justify-center pt-5 pb-6">\r\n
+                                <i class="fas fa-cloud-upload-alt text-3xl text-gray-400 mb-2"></i>\r\n
+                                <p class="text-sm text-gray-600"><span class="font-semibold">Klik untuk upload</span> atau drag & drop</p>\r\n
+                                <p class="text-xs text-gray-500">PNG, JPG, GIF (Max. 2MB)</p>\r\n
+                            </div>\r\n
+                            <input id="foto" type="file" name="foto" class="hidden" accept="image/*">\r\n
+                        </label>\r\n
+                    </div>\r\n
+                    <div id="fotoPreview" class="mt-4"></div>\r\n
+                                    </div>\r\n
+\r\n
+                <div class="flex justify-between pt-6 border-t">\r\n
+                    <a href="http://localhost:8000/schools" class="bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-6 rounded-lg transition">\r\n
+                        Batal\r\n
+                    </a>\r\n
+                    <button type="button" id="submitBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-lg transition">\r\n
+                        <i class="fas fa-save mr-2"></i>Simpan Data\r\n
+                    </button>\r\n
+                </div>\r\n
+            </form>\r\n
+        </div>\r\n
+    </div>\r\n
+\r\n
+    <!-- Map -->\r\n
+    <div class="col-span-1">\r\n
+        <div class="bg-white shadow-lg rounded-lg p-4">\r\n
+            <h3 class="text-lg font-semibold text-gray-800 mb-3">\r\n
+                <i class="fas fa-map text-blue-600 mr-2"></i>Peta Lokasi\r\n
+            </h3>\r\n
+            <div id="mapCreate"></div>\r\n
+            <div class="map-info" id="mapInfo">\r\n
+                <i class="fas fa-info-circle mr-2"></i>\r\n
+                Klik pada peta untuk mengisi koordinat latitude & longitude\r\n
+            </div>\r\n
+        </div>\r\n
+    </div>\r\n
+</div>\r\n
+\r\n
+<!-- Confirmation Modal -->\r\n
+<div id="confirmModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center">\r\n
+    <div class="bg-white rounded-lg shadow-xl max-w-md w-full mx-4">\r\n
+        <div class="bg-blue-600 text-white px-6 py-4 rounded-t-lg">\r\n
+            <h3 class="text-lg font-semibold flex items-center">\r\n
+                <i class="fas fa-check-circle mr-2"></i>Konfirmasi Data\r\n
+            </h3>\r\n
+        </div>\r\n
+        <div class="p-6">\r\n
+            <p class="text-gray-700 mb-4">Pastikan data berikut sudah benar sebelum disimpan:</p>\r\n
+            <div id="confirmContent" class="bg-gray-50 rounded p-4 mb-6 text-sm space-y-2"></div>\r\n
+            <div class="flex gap-3">\r\n
+                <button type="button" id="cancelBtn" class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded-lg transition">\r\n
+                    Batal\r\n
+                </button>\r\n
+                <button type="button" id="confirmBtn" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition">\r\n
+                    Ya, Simpan Data\r\n
+                </button>\r\n
+            </div>\r\n
+        </div>\r\n
+    </div>\r\n
+</div>\r\n
+                </div>\r\n
+            </div>\r\n
+        </div>\r\n
+    </div>\r\n
+\r\n
+    <!-- Mobile Menu (Hidden by default) -->\r\n
+    <div id="mobile-menu" class="fixed inset-0 bg-black bg-opacity-50 hidden md:hidden z-40">\r\n
+        <div class="w-64 bg-white h-full overflow-y-auto shadow-lg">\r\n
+            <div class="p-6 border-b border-gray-200 flex items-center space-x-3">\r\n
+                <i class="fas fa-map text-2xl text-blue-600"></i>\r\n
+                <div>\r\n
+                    <h1 class="text-lg font-bold text-gray-900">WebGIS</h1>\r\n
+                    <p class="text-xs text-gray-500">Makassar</p>\r\n
+                </div>\r\n
+            </div>\r\n
+\r\n
+            <nav class="p-4 space-y-2">\r\n
+                <a href="http://localhost:8000/dashboard" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition text-gray-700 hover:text-blue-600">\r\n
+                    <i class="fas fa-chart-line text-lg"></i>\r\n
+                    <span>Dashboard</span>\r\n
+                </a>\r\n
+                \r\n
+                <a href="http://localhost:8000/schools" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition text-gray-700 hover:text-blue-600">\r\n
+                    <i class="fas fa-list text-lg"></i>\r\n
+                    <span>Data Sekolah</span>\r\n
+                </a>\r\n
+\r\n
+                <a href="http://localhost:8000/schools/create" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition text-gray-700 hover:text-blue-600">\r\n
+                    <i class="fas fa-plus-circle text-lg"></i>\r\n
+                    <span>Tambah Sekolah</span>\r\n
+                </a>\r\n
+\r\n
+                <a href="http://localhost:8000/map" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition text-gray-700 hover:text-blue-600">\r\n
+                    <i class="fas fa-map text-lg"></i>\r\n
+                    <span>Peta Sekolah</span>\r\n
+                </a>\r\n
+\r\n
+                <a href="http://localhost:8000/dashboard" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-100 transition text-gray-700 hover:text-blue-600">\r\n
+                    <i class="fas fa-home text-lg"></i>\r\n
+                    <span>Beranda</span>\r\n
+                </a>\r\n
+            </nav>\r\n
+        </div>\r\n
+    </div>\r\n
+\r\n
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>\r\n
+    <script>\r\n
+        // Mobile Menu Toggle\r\n
+        document.getElementById('menu-toggle')?.addEventListener('click', function() {\r\n
+            document.getElementById('mobile-menu').classList.toggle('hidden');\r\n
+        });\r\n
+\r\n
+        document.getElementById('mobile-menu')?.addEventListener('click', function(e) {\r\n
+            if (e.target === this) {\r\n
+                this.classList.add('hidden');\r\n
+            }\r\n
+        });\r\n
+\r\n
+        // Sidebar Toggle (Desktop)\r\n
+        document.getElementById('sidebar-toggle')?.addEventListener('click', function() {\r\n
+            const sidebar = document.getElementById('sidebar');\r\n
+            sidebar.classList.toggle('collapsed');\r\n
+            \r\n
+            // Save preference to localStorage\r\n
+            const isCollapsed = sidebar.classList.contains('collapsed');\r\n
+            localStorage.setItem('sidebar-collapsed', isCollapsed);\r\n
+        });\r\n
+\r\n
+        // Restore sidebar state on page load\r\n
+        window.addEventListener('load', function() {\r\n
+            const isCollapsed = localStorage.getItem('sidebar-collapsed') === 'true';\r\n
+            if (isCollapsed) {\r\n
+                document.getElementById('sidebar').classList.add('collapsed');\r\n
+            }\r\n
+        });\r\n
+\r\n
+        // User Dropdown\r\n
+        document.addEventListener('click', function(e) {\r\n
+            const userDropdown = document.getElementById('user-dropdown');\r\n
+            const userButton = e.target.closest('.w-10.h-10');\r\n
+            \r\n
+            if (userButton && userButton.querySelector('.text-white')) {\r\n
+                // This is the user avatar button\r\n
+                return;\r\n
+            }\r\n
+            \r\n
+            if (!e.target.closest('.w-10.h-10') && !userDropdown.contains(e.target)) {\r\n
+                userDropdown.classList.add('hidden');\r\n
+            }\r\n
+        });\r\n
+    </script>\r\n
+\r\n
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>\r\n
+<script>\r\n
+    // Inisialisasi peta\r\n
+    const mapCreate = L.map('mapCreate').setView([-5.16, 119.40], 12);\r\n
+\r\n
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {\r\n
+        attribution: '┬⌐ OpenStreetMap contributors',\r\n
+        maxZoom: 19,\r\n
+    }).addTo(mapCreate);\r\n
+\r\n
+    let currentMarker = null;\r\n
+\r\n
+    // Click on map untuk set coordinates\r\n
+    mapCreate.on('click', function(e) {\r\n
+        const lat = e.latlng.lat.toFixed(8);\r\n
+        const lng = e.latlng.lng.toFixed(8);\r\n
+\r\n
+        // Update input fields\r\n
+        document.getElementById('latitude').value = lat;\r\n
+        document.getElementById('longitude').value = lng;\r\n
+\r\n
+        // Remove old marker\r\n
+        if (currentMarker) {\r\n
+            mapCreate.removeLayer(currentMarker);\r\n
+        }\r\n
+\r\n
+        // Add new marker\r\n
+        currentMarker = L.marker([lat, lng]).addTo(mapCreate)\r\n
+            .bindPopup(`<strong>Lokasi Terpilih</strong><br>Lat: ${lat}<br>Lng: ${lng}`)\r\n
+            .openPopup();\r\n
+\r\n
+        // Update info\r\n
+        document.getElementById('mapInfo').innerHTML = \r\n
+            `<i class="fas fa-map-pin text-green-600 mr-2"></i><strong>Lokasi terpilih:</strong><br>Latitude: ${lat}<br>Longitude: ${lng}`;\r\n
+    });\r\n
+\r\n
+    // Set initial marker jika latitude & longitude sudah ada\r\n
+    const latInit = document.getElementById('latitude').value;\r\n
+    const lngInit = document.getElementById('longitude').value;\r\n
+    if (latInit && lngInit) {\r\n
+        const lat = parseFloat(latInit);\r\n
+        const lng = parseFloat(lngInit);\r\n
+        currentMarker = L.marker([lat, lng]).addTo(mapCreate).bindPopup('Lokasi Saat Ini').openPopup();\r\n
+        mapCreate.setView([lat, lng], 14);\r\n
+    }\r\n
+\r\n
+    // Preview foto\r\n
+    document.getElementById('foto').addEventListener('change', function(e) {\r\n
+        const file = e.target.files[0];\r\n
+        if (file) {\r\n
+            const reader = new FileReader();\r\n
+            reader.onload = function(event) {\r\n
+                document.getElementById('fotoPreview').innerHTML = \r\n
+                    `<img src="${event.target.result}" alt="Preview" class="w-full h-40 object-cover rounded-lg shadow">`;\r\n
+            };\r\n
+            reader.readAsDataURL(file);\r\n
+        }\r\n
+    });\r\n
+\r\n
+    // Form submission dengan confirmation\r\n
+    document.getElementById('submitBtn').addEventListener('click', function(e) {\r\n
+        e.preventDefault();\r\n
+\r\n
+        // Validasi required fields\r\n
+        const nama = document.getElementById('nama_sekolah').value;\r\n
+        const alamat = document.getElementById('alamat').value;\r\n
+        const lat = document.getElementById('latitude').value;\r\n
+        const lng = document.getElementById('longitude').value;\r\n
+        const tahun = document.getElementById('tahun_pembangunan').value;\r\n
+        const siswa = document.getElementById('jumlah_siswa').value;\r\n
+        const kepala = document.getElementById('kepala_sekolah').value;\r\n
+        const jenis = document.getElementById('jenis_sekolah').value;\r\n
+        const status = document.getElementById('status').value;\r\n
+        const guru = document.getElementById('guru_bersertifikat').value;\r\n
+\r\n
+        if (!nama || !alamat || !lat || !lng || !tahun || !siswa || !kepala || !jenis || !status || guru === '') {\r\n
+            alert('Mohon isi semua field yang wajib (*)');\r\n
+            return;\r\n
+        }\r\n
+\r\n
+        // Buat summary\r\n
+        const fotoFile = document.getElementById('foto').files[0];\r\n
+        const fasilitas = document.getElementById('fasilitas_lengkap').checked ? 'Ya' : 'Tidak';\r\n
+        const summary = `Nama: ${nama}\r\n
+Alamat: ${alamat}\r\n
+Jenis: ${jenis}\r\n
+Status: ${status}\r\n
+Koordinat: ${lat}, ${lng}\r\n
+Tahun: ${tahun}\r\n
+Jumlah Siswa: ${siswa}\r\n
+Kepala: ${kepala}\r\n
+Guru: ${guru}\r\n
+Fasilitas: ${fasilitas}\r\n
+${fotoFile ? `Foto: ${fotoFile.name}` : 'Foto: Tidak ada'}`;\r\n
+\r\n
+        // Tampilkan confirmation modal\r\n
+        if (confirm('Konfirmasi Penambahan Data:\n\n' + summary + '\n\nLanjutkan penyimpanan?')) {\r\n
+            // Disable tombol dan tampilkan loading\r\n
+            const submitBtn = document.getElementById('submitBtn');\r\n
+            submitBtn.disabled = true;\r\n
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Menyimpan...';\r\n
+\r\n
+            // Submit form\r\n
+            setTimeout(() => {\r\n
+                document.getElementById('schoolForm').submit();\r\n
+            }, 500);\r\n
+        }\r\n
+    });\r\n
+</script>\r\n
+</body>\r\n
+</html>\r\n
+
+
+  To contain: id=&quot;schoolForm&quot;
+
+  at tests\Feature\SchoolEditFixTest.php:91
+     87Γûò         $response = $this->actingAs($user)->get('/schools/create');
+     88Γûò 
+     89Γûò         // Assert: Check form memiliki ID
+     90Γûò         $response->assertStatus(200);
+  Γ₧£  91Γûò         $response->assertSee('id="schoolForm"');
+     92Γûò     }
+     93Γûò }
+     94Γûò
+
+
+  Tests:    2 failed (4 assertions)
+  Duration: 4.51s
+

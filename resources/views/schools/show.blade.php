@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-12 px-4 sm:px-6 lg:px-8">
+<div class="min-h-screen bg-linear-to-br from-blue-50 to-indigo-100 py-12 px-4 sm:px-6 lg:px-8">
     <div class="max-w-5xl mx-auto">
         <!-- Back Button -->
         <a href="{{ route('schools.index') }}" class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium mb-6 transition">
@@ -11,7 +11,7 @@
         <!-- Main Card -->
         <div class="bg-white rounded-lg shadow-xl overflow-hidden">
             <!-- Header Section with Photo -->
-            <div class="relative h-64 bg-gradient-to-r from-blue-500 to-indigo-600">
+            <div class="relative h-64 bg-linear-to-r from-blue-500 to-indigo-600">
                 @if($school->foto && Storage::disk('public')->exists($school->foto))
                     <img src="{{ Storage::url($school->foto) }}" alt="{{ $school->nama_sekolah }}" class="w-full h-full object-cover">
                 @else
@@ -107,7 +107,7 @@
                             <label class="block text-sm font-semibold text-gray-700 mb-2">
                                 <i class="fas fa-users text-green-500 mr-2"></i> Jumlah Siswa
                             </label>
-                            <p class="text-gray-900 text-4xl font-bold text-green-600">{{ number_format($school->jumlah_siswa) }}</p>
+                            <p class="text-4xl font-bold text-green-600">{{ number_format($school->jumlah_siswa) }}</p>
                         </div>
 
                         <!-- Tanggal Ditambahkan -->

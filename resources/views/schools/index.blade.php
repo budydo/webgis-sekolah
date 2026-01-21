@@ -15,6 +15,11 @@
 @endpush
 
 @section('content')
+@include('components.alert-success')
+@include('components.alert-error')
+@include('components.alert-info')
+@include('components.alert-validation')
+
 <!-- Header Section -->
 <div class="mb-8">
     <div class="flex justify-between items-center">
@@ -162,26 +167,6 @@
         </div>
     @endif
 </div>
-
-<!-- Success Message -->
-@if(session('success'))
-    <div class="fixed bottom-4 right-4 bg-green-50 border-l-4 border-green-500 p-4 rounded-lg shadow-lg" id="successMessage">
-        <div class="flex items-center space-x-3">
-            <i class="fas fa-check-circle text-green-500 text-xl"></i>
-            <span class="text-green-700 font-medium">{{ session('success') }}</span>
-        </div>
-    </div>
-    <script>
-        setTimeout(() => {
-            const msg = document.getElementById('successMessage');
-            if (msg) {
-                msg.style.transition = 'opacity 0.3s';
-                msg.style.opacity = '0';
-                setTimeout(() => msg.remove(), 300);
-            }
-        }, 4000);
-    </script>
-@endif
 
 @endsection
 
